@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: dataflow-ai-backend
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_NAME
+        value: DataFlow AI
+      - key: DEBUG
+        value: false
+      - key: DATABASE_URL
+        value: sqlite:///./dataflow.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 120
+      - key: MAX_FILE_SIZE_MB
+        value: 50
+      - key: ALLOWED_ORIGINS
+        value: "*"
